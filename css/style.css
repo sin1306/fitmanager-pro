@@ -1,0 +1,307 @@
+/* CSS Variables & Theming */
+:root {
+    --primary: #4CAF50; /* Lime Green */
+    --primary-dark: #388E3C;
+    --dark-navy: #1A2B4A;
+    --bg-color: #F8F9FA;
+    --card-bg: #FFFFFF;
+    --text-main: #333333;
+    --text-muted: #777777;
+    --border-color: #E0E0E0;
+    --danger: #F44336;
+    --male-color: #2196F3;
+    --female-color: #E91E63;
+    --font-family: 'Pretendard', sans-serif;
+    --radius: 16px;
+    --shadow: 0 4px 12px rgba(0,0,0,0.05);
+    --transition: all 0.3s ease;
+}
+
+/* Dark Mode Variables */
+.dark-mode {
+    --bg-color: #121212;
+    --card-bg: var(--dark-navy);
+    --text-main: #FFFFFF;
+    --text-muted: #BBBBBB;
+    --border-color: #2A3F63;
+    --shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Reset & Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    transition: var(--transition);
+    overflow: hidden; /* App-like feel */
+}
+
+/* Layout Container */
+#app-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Sidebar (Tablet) */
+#sidebar {
+    width: 320px;
+    background-color: var(--card-bg);
+    border-right: 1px solid var(--border-color);
+    display: none; /* Hidden by default on mobile */
+    flex-direction: column;
+    z-index: 10;
+}
+
+#sidebar.hidden {
+    display: none !important;
+}
+
+.sidebar-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-header h2 {
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.sidebar-search {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-search input {
+    width: 100%;
+    padding: 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
+.member-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Main Content */
+#main-content {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    background-color: var(--bg-color);
+    position: relative;
+    padding-bottom: 20px; /* Safe area padding */
+}
+
+/* Common UI Elements */
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Responsive (Tablet specific) */
+@media (min-width: 768px) {
+    #sidebar {
+        display: flex;
+    }
+}
+
+/* 1. 모달 오버레이 */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.modal-overlay.hidden { display: none; }
+.modal-box {
+  background: var(--card-bg); border-radius: var(--radius);
+  padding: 28px; width: 90%; max-width: 440px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+/* 2. 다크모드 input/select/textarea */
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background-color: var(--bg-color) !important;
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* 3. 사이드바 회원 항목 호버 */
+.member-list-item:hover {
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* 4. 운동 체크 완료 카드 스타일 */
+.workout-item-card.checked {
+  opacity: 0.6;
+  background-color: rgba(76, 175, 80, 0.08);
+}
+.workout-item-card.checked .workout-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* 5. 달성률 진행 바 트랜지션 */
+#workout-progress-fill {
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 6. 태블릿 main-content overflow */
+@media (min-width: 768px) {
+  #main-content { overflow-y: auto; overflow-x: hidden; }
+}
+
+/* 7. 토스트 메시지 */
+.toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+  background: var(--dark-navy); color: #fff;
+  padding: 14px 28px; border-radius: 100px;
+  font-weight: 600; font-size: 15px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  z-index: 200; animation: fadeInUp 0.3s ease;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* 로그인 화면 구분선 */
+.login-divider {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--text-muted); font-size: 14px; margin: 20px 0;
+}
+.login-divider::before,
+.login-divider::after {
+  content: ''; flex: 1;
+  height: 1px; background: var(--border-color);
+}
+
+/* 식사 유형 탭 */
+.meal-tab-bar {
+  display: flex; gap: 8px; margin-bottom: 16px;
+}
+.meal-tab {
+  flex: 1; padding: 10px 0; border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-color); color: var(--text-muted);
+  font-weight: 600; font-size: 13px; cursor: pointer;
+  transition: var(--transition);
+}
+.meal-tab.active {
+  background: var(--primary); color: white; border-color: var(--primary);
+}
+
+/* 바디 포토 썸네일 가로 스크롤 */
+.photo-scroll-wrapper {
+  display: flex; gap: 12px;
+  overflow-x: auto; padding-bottom: 8px;
+  scrollbar-width: thin;
+}
+.photo-thumb {
+  flex-shrink: 0; width: 90px; cursor: pointer;
+  border-radius: 10px; overflow: hidden;
+  border: 2px solid var(--border-color);
+  transition: var(--transition);
+}
+.photo-thumb:hover { border-color: var(--primary); transform: scale(1.03); }
+.photo-thumb img {
+  width: 90px; height: 90px; object-fit: cover; display: block;
+}
+.photo-thumb-date {
+  font-size: 10px; text-align: center;
+  padding: 4px; color: var(--text-muted);
+  background: var(--card-bg);
+}
+
+/* 풀스크린 이미지 뷰어 */
+.photo-viewer-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.92);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 300;
+}
+.photo-viewer-overlay img {
+  max-width: 95vw; max-height: 75vh;
+  object-fit: contain; border-radius: 12px;
+}
+.photo-viewer-meta {
+  color: white; margin-top: 16px;
+  text-align: center; font-size: 15px;
+}
+
+/* 칼로리 진행바 */
+.calorie-bar-wrap {
+  background: var(--bg-color); border-radius: 6px;
+  height: 10px; overflow: hidden; margin-top: 8px;
+}
+.calorie-bar-fill {
+  height: 100%; background: var(--primary);
+  transition: width 0.4s ease;
+  border-radius: 6px;
+}
+.calorie-bar-fill.over { background: var(--danger); }
+
+/* 역할 뱃지 */
+.role-badge {
+  display: inline-block; padding: 3px 10px;
+  border-radius: 20px; font-size: 12px; font-weight: 700;
+}
+.role-badge.admin {
+  background: rgba(33, 150, 243, 0.15); color: #2196F3;
+}
+.role-badge.member {
+  background: rgba(76, 175, 80, 0.15); color: #4CAF50;
+}
